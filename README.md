@@ -4,7 +4,7 @@
 
 直接打开：
 
-https://jiangsheng-dev-ocr-news-classifier-app-vrikdb.streamlit.app/
+https://ocr-news-classifier-krxnlyyhh6tfsvbhvoks8k.streamlit.app/
 
 > 第一次打开可能需要等待应用唤醒。首次 OCR 会自动下载中文+英文模型，之后会复用缓存。
 
@@ -189,6 +189,7 @@ python -m src.train `
 - [PyTorch](https://pytorch.org/)
 - [Streamlit](https://streamlit.io/)
 - [deep-translator](https://github.com/nidhaloff/deep-translator)
+
 
 
 
