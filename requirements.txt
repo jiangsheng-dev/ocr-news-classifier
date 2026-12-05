@@ -9,3 +9,4 @@ numpy==2.4.6
 requests==2.28.1
 openpyxl==3.1.5
 pytesseract
+translatepy

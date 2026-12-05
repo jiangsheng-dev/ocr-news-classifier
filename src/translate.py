@@ -78,11 +78,33 @@ def _translate_chunk(text: str, source_code: str, target_code: str) -> str:
     return str(translated).strip()
 
 
+def _translate_with_yandex(chunks: List[str], target_code: str) -> str:
+    from translatepy import Translator
+    from translatepy.translators.yandex import YandexTranslate
+
+    translator = Translator(services_list=[YandexTranslate], fast=True)
+    target_language = "zh" if target_code.startswith("zh") else "en"
+    results = []
+    for chunk in chunks:
+        result = translator.translate(chunk, target_language)
+        translated = getattr(result, "result", str(result))
+        if not translated:
+            raise RuntimeError("备用翻译接口没有返回结果。")
+        results.append(str(translated).strip())
+    return " ".join(results)
+
+
 @lru_cache(maxsize=128)
 def _translate_cached(text: str, source_code: str, target_code: str) -> str:
     chunks = _split_text(text)
     if not chunks:
         return ""
+
+    primary_error = None
+    try:
+        return _translate_with_yandex(chunks, target_code)
+    except Exception as exc:
+        primary_error = exc
 
     results = []
     for chunk in chunks:
@@ -119,3 +141,4 @@ def translate_text(text: str, target: str) -> str:
         LANGUAGE_CODES[source_lang],
         LANGUAGE_CODES[target],
     )
+
