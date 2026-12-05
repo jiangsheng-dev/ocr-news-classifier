@@ -6,7 +6,7 @@
 
 https://ocr-news-classifier-krxnlyyhh6tfsvbhvoks8k.streamlit.app/
 
-> 第一次打开可能需要等待应用唤醒。仓库已包含中文+英文 OCR 权重，首次上传无需下载检测模型。
+> 第一次打开可能需要等待应用唤醒。云端使用轻量 Tesseract OCR，本地开发使用 EasyOCR。
 
 ## 项目简介
 
@@ -189,6 +189,7 @@ python -m src.train `
 - [PyTorch](https://pytorch.org/)
 - [Streamlit](https://streamlit.io/)
 - [deep-translator](https://github.com/nidhaloff/deep-translator)
+
 
 
 

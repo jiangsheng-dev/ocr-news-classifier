@@ -29,6 +29,7 @@ DEFAULT_OCR_MODEL_DIR = Path(
     )
 )
 DEFAULT_CLASSIFIER_PATH = PROJECT_ROOT / "models" / "textcnn.pt"
+IS_CLOUD = Path("/mount/src").exists()
 OCR_LANGUAGE_GROUPS = {
     "中文 + 英文": ("ch_sim", "en"),
     "韩文 + 英文": ("ko", "en"),
@@ -48,7 +49,14 @@ def get_ocr_service(
     model_dir: str,
     min_confidence: float,
     language_groups: tuple,
-) -> MultiLanguageOCRService:
+):
+    if IS_CLOUD or os.environ.get("OCR_BACKEND", "").lower() == "tesseract":
+        from src.tesseract_ocr import TesseractOCRService
+
+        return TesseractOCRService(
+            languages=language_groups[0],
+            min_confidence=min_confidence,
+        )
     return MultiLanguageOCRService(
         language_groups=language_groups,
         model_storage_directory=model_dir,
@@ -140,7 +148,7 @@ with st.sidebar:
     selected_codes = OCR_LANGUAGE_GROUPS[selected_group_label]
     language_groups = (selected_codes,)
     st.caption(f"当前模型：{selected_group_label}")
-    st.caption("一次只加载一套 OCR 模型，切换语言后重新上传即可。")
+    st.caption("云端使用轻量 Tesseract OCR；本地使用 EasyOCR。切换语言后重新上传即可。")
 
     ocr_model_dir = st.text_input(
         "EasyOCR 模型目录",
@@ -397,6 +405,7 @@ if uploaded_file is not None:
             )
 else:
     st.info("请先上传一张包含新闻标题、正文或评论内容的图片。")
+
 
 
 

@@ -34,8 +34,7 @@ data/history/*
 
 # Downloaded EasyOCR weights on cloud
 easyocr_models/*
-!easyocr_models/.gitkeep
-!easyocr_models/craft_mlt_25k.pth
-!easyocr_models/zh_sim_g2.pth
+!easyocr_models/.gitkeep
+
 
 
