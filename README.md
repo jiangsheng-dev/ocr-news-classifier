@@ -121,6 +121,22 @@ Macro-F1: 0.8051
 → Softmax
 ```
 
+### 测试结果
+
+| 测试项目 | 结果 |
+|---|---:|
+| 测试集 Accuracy | 80.40% |
+| 测试集 Macro-F1 | 80.51% |
+| 训练数据 | 10,000 条，10 类，每类 1,000 条 |
+| OCR 测试置信度 | 78.53% |
+| 样例预测 | “国足在世界杯预选赛中取得胜利” → 体育，99.61% |
+
+## 运行结果
+
+以下为系统真实运行截图：上传新闻截图后完成 OCR、分类，并输出 Top-3 概率。
+
+<img src="docs/images/result.png" alt="系统运行结果" width="900">
+
 ## 本地开发
 
 建议使用 Python 3.11。
@@ -189,6 +205,7 @@ python -m src.train `
 - [PyTorch](https://pytorch.org/)
 - [Streamlit](https://streamlit.io/)
 - [deep-translator](https://github.com/nidhaloff/deep-translator)
+
 
 
 
